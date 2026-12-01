@@ -1,0 +1,53 @@
+---
+import { PROFIL, CHANTIER_PENTEST, COMPETENCES, FEUILLE_DE_ROUTE } from '../data/profil';
+const ETAT = { fait: '[✓]', 'en-cours': '[~]', objectif: '[ ]' } as const;
+---
+<section class="whoami" aria-labelledby="whoami-titre">
+  <h2 id="whoami-titre">&gt; whoami --verbose</h2>
+  <p class="whoami-titre mono">{PROFIL.titre}</p>
+  {PROFIL.bio.map((p) => <p>{p}</p>)}
+
+  <ul class="stats" aria-label="Hack The Box et bug bounty en chiffres">
+    {PROFIL.stats.map((s) => (
+      <li><span class="stats-val">{s.valeur}</span><span class="stats-label">{s.label}</span></li>
+    ))}
+  </ul>
+  <p class="muted small">Chiffres au <time datetime={PROFIL.majLe}>{PROFIL.majLe}</time>.</p>
+
+  <h3>Du chantier au pentest</h3>
+  <ul class="cards">
+    {CHANTIER_PENTEST.map((c) => (
+      <li class="card">
+        <div class="card-bar">~/{c.pentest.toLowerCase()}</div>
+        <div class="card-body">
+          <p class="chantier small mono">chantier : {c.chantier}</p>
+          <p>{c.texte}</p>
+        </div>
+      </li>
+    ))}
+  </ul>
+
+  <h3>Boîte à outils</h3>
+  <div class="skills">
+    {COMPETENCES.map((g) => (
+      <div>
+        <p class="skills-groupe mono">{g.groupe}</p>
+        <ul class="tags">{g.items.map((i) => <li>{i}</li>)}</ul>
+      </div>
+    ))}
+  </div>
+
+  <h3>Feuille de route</h3>
+  <ol class="roadmap">
+    {FEUILLE_DE_ROUTE.map((r) => (
+      <li class={`roadmap-${r.etat}`}>
+        <span class="roadmap-etat mono" aria-hidden="true">{ETAT[r.etat]}</span>
+        <span class="roadmap-quand mono">{r.quand}</span>
+        <span>{r.quoi}<span class="visually-hidden"> ({r.etat === 'fait' ? 'terminé' : r.etat === 'en-cours' ? 'en cours' : 'objectif'})</span></span>
+      </li>
+    ))}
+  </ol>
+  <div class="btns">
+    <a class="btn alt" href="/writeups/#htb-academy">./writeups --htb</a>
+  </div>
+</section>

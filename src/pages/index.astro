@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import { getCollection } from 'astro:content';
 import { SITE } from '../site';
+import WhoAmI from '../components/WhoAmI.astro';
 
 const posts = (await getCollection('blog', ({ data }) => !data.draft)).map((p) => ({
   href: `/blog/${p.id}/`, title: p.data.title, description: p.data.description, kind: 'blog', date: p.data.date,
@@ -33,6 +34,8 @@ const latest = [
       <a class="btn alt" href={SITE.github} rel="noopener noreferrer">GitHub</a>
     </div>
   </section>
+
+  <WhoAmI />
 
   <h2>&gt; Derniers ajouts</h2>
   <ul class="cards">
