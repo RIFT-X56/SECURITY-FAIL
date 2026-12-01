@@ -1,0 +1,27 @@
+---
+// Parcours HTB Academy : grille des badges de modules terminés.
+// Images locales (public/images/badges) : pas de hotlink, la CSP reste en img-src 'self'.
+import { HTB_BADGES, badgeImage } from '../data/htb-academy';
+
+interface Props { limit?: number }
+const { limit } = Astro.props;
+// Les badges qui ont un writeup d'abord, puis l'ordre de la page de badges HTB
+const items = [...HTB_BADGES].sort((a, b) => Number(!!b.writeup) - Number(!!a.writeup)).slice(0, limit);
+---
+<ul class="badges">
+  {items.map((b) => (
+    <li class:list={['badge', { featured: b.writeup }]}>
+      <img src={badgeImage(b.slug)} alt="" width="104" height="104" loading="lazy" decoding="async" />
+      <div>
+        <h3>{b.badge}</h3>
+        <p class="muted">{b.module}</p>
+        {(b.writeup || b.verify) && (
+          <p class="badge-links">
+            {b.writeup && <a href={`/writeups/${b.writeup}/`}>writeup</a>}
+            {b.verify && <a href={b.verify} rel="noopener noreferrer">vérifier ↗</a>}
+          </p>
+        )}
+      </div>
+    </li>
+  ))}
+</ul>

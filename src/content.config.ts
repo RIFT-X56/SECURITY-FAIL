@@ -25,4 +25,25 @@ const notes = defineCollection({
   }),
 });
 
-export const collections = { blog, notes };
+// Writeups : modules, machines et labs terminés. Jamais de flag ni de réponse d'examen.
+const writeups = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/writeups' }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    date: z.coerce.date(),
+    platform: z.string(),
+    difficulty: z.string().optional(),
+    badge: z
+      .object({
+        name: z.string(),
+        image: z.string().startsWith('/images/'),
+        url: z.string().url().startsWith('https://'),
+      })
+      .optional(),
+    tags: z.array(z.string()).default([]),
+    draft: z.boolean().default(false),
+  }),
+});
+
+export const collections = { blog, notes, writeups };
