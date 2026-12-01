@@ -9,7 +9,11 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft)).map((p) =
 const notes = (await getCollection('notes')).map((n) => ({
   href: `/notes/${n.id}/`, title: n.data.title, description: n.data.description, kind: 'notes', date: n.data.updated,
 }));
+const writeups = (await getCollection('writeups', ({ data }) => !data.draft)).map((w) => ({
+  href: `/writeups/${w.id}/`, title: w.data.title, description: w.data.description, kind: 'writeups', date: w.data.date,
+}));
 const latest = [
+  ...writeups,
   ...posts,
   ...notes,
   { href: '/labs/canular/', title: 'Vous avez vraiment cru que c’était VRAI !!!', description: 'Le lab de sensibilisation qui a lancé le site.', kind: 'labs', date: new Date('2026-11-27') },
@@ -46,6 +50,7 @@ const latest = [
   <h2>&gt; Ce que tu trouveras ici</h2>
   <ul class="cards">
     <li class="card"><div class="card-bar">~/projets</div><div class="card-body"><h3><a href="/projets/">Projets</a></h3><p class="muted">Outils, thèmes et le code de ce site.</p></div></li>
+    <li class="card"><div class="card-bar">~/writeups</div><div class="card-body"><h3><a href="/writeups/">Writeups</a></h3><p class="muted">Modules et machines terminés, et mon parcours HTB Academy.</p></div></li>
     <li class="card"><div class="card-bar">~/labs</div><div class="card-body"><h3><a href="/labs/">Labs</a></h3><p class="muted">Démos interactives qui tournent entièrement dans ton navigateur.</p></div></li>
     <li class="card"><div class="card-bar">~/notes</div><div class="card-body"><h3><a href="/notes/">Notes</a></h3><p class="muted">Fiches de référence : OWASP, méthodologie, cheat sheets.</p></div></li>
   </ul>

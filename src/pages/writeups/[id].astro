@@ -1,0 +1,32 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+export async function getStaticPaths() {
+  const writeups = await getCollection('writeups', ({ data }) => !data.draft);
+  return writeups.map((writeup) => ({ params: { id: writeup.id }, props: { writeup } }));
+}
+const { writeup } = Astro.props;
+const { Content } = await render(writeup);
+const { title, description, date, platform, difficulty, badge, tags } = writeup.data;
+const fmt = new Intl.DateTimeFormat('fr-CA', { dateStyle: 'long' });
+---
+<Base title={title} description={description}>
+  <article class="article">
+    <p class="crumb"><a href="/writeups/">~/writeups</a>/{writeup.id}</p>
+    <h1>{title}</h1>
+    <p class="muted">
+      {platform}{difficulty && ` · ${difficulty}`} · terminé le <time datetime={date.toISOString()}>{fmt.format(date)}</time>
+    </p>
+    <ul class="tags">{tags.map((t) => <li>{t}</li>)}</ul>
+    {badge && (
+      <figure class="badge-hero">
+        <img src={badge.image} alt={`Badge ${badge.name}`} width="160" height="160" decoding="async" />
+        <figcaption>
+          Badge « {badge.name} »<br />
+          <a href={badge.url} rel="noopener noreferrer">vérifier sur la plateforme ↗</a>
+        </figcaption>
+      </figure>
+    )}
+    <Content />
+  </article>
+</Base>

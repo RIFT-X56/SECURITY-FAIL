@@ -1,6 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import { SITE } from '../site';
+import Badges from '../components/Badges.astro';
+import { HTB_BADGES } from '../data/htb-academy';
 ---
 <Base title="À propos" description="Qui est derrière XfivesiX Security et comment je travaille.">
   <article class="article">
@@ -17,6 +19,10 @@ import { SITE } from '../site';
       <li>Sensibilisation à l'ingénierie sociale et à la sécurité web.</li>
       <li>Projets perso, comme le thème Windows Rift.X56.</li>
     </ul>
+    <h2>&gt; Parcours HTB Academy</h2>
+    <p><span class="stat">{HTB_BADGES.length}</span> modules terminés, le plus récent étant Footprinting (décembre 2026). Un aperçu :</p>
+    <Badges limit={3} />
+    <p><a href="/writeups/#htb-academy">Voir tout le parcours →</a></p>
     <h2>&gt; Comment je travaille</h2>
     <p>
       Méthode avant outils : reconnaissance, hypothèses, preuve, puis la partie qui compte vraiment, expliquer

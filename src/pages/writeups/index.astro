@@ -1,0 +1,32 @@
+---
+import Base from '../../layouts/Base.astro';
+import Badges from '../../components/Badges.astro';
+import { getCollection } from 'astro:content';
+import { HTB_BADGES } from '../../data/htb-academy';
+const writeups = (await getCollection('writeups', ({ data }) => !data.draft)).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+const fmt = new Intl.DateTimeFormat('fr-CA', { dateStyle: 'long' });
+---
+<Base title="Writeups" description="Modules, machines et labs terminés : méthode, outils et leçons, sans spoiler.">
+  <p class="crumb">~/writeups</p>
+  <h1>Writeups</h1>
+  <p class="lead">Ce que j'ai terminé et comment je l'ai abordé. Méthode et leçons, jamais de flag ni de réponse.</p>
+
+  <h2 id="htb-academy">&gt; Parcours HTB Academy</h2>
+  <p><span class="stat">{HTB_BADGES.length}</span> modules terminés sur Hack The Box Academy. Le badge en vert a son writeup.</p>
+  <Badges />
+
+  <h2>&gt; Tous les writeups</h2>
+  <ul class="cards">
+    {writeups.map((w) => (
+      <li class="card">
+        <div class="card-bar">{w.data.platform}</div>
+        <div class="card-body">
+          <h3><a href={`/writeups/${w.id}/`}>{w.data.title}</a></h3>
+          <p class="muted">{w.data.description}</p>
+          <p class="muted"><time datetime={w.data.date.toISOString()}>{fmt.format(w.data.date)}</time></p>
+          <ul class="tags">{w.data.tags.map((t) => <li>{t}</li>)}</ul>
+        </div>
+      </li>
+    ))}
+  </ul>
+</Base>

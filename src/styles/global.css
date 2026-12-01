@@ -140,3 +140,16 @@ th { font-family: var(--mono); color: var(--green); font-weight: 400; }
   td { border: 0; padding: .15rem 0; }
   td:first-child { font-family: var(--mono); color: var(--pink); }
 }
+
+/* Badges HTB Academy (writeups, à propos, accueil) */
+.badges { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: .75rem; }
+.badge { display: flex; gap: .9rem; align-items: center; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: .75rem; }
+.badge.featured { border-color: var(--green); box-shadow: 0 0 14px rgba(57,255,20,.18); }
+.badge img, .badge-hero img { flex: none; width: 64px; height: auto; filter: drop-shadow(0 0 8px rgba(57,255,20,.3)); }
+.badge h3 { margin: 0 0 .15rem; font-size: .95rem; }
+.badge p { margin: 0; font-size: .85rem; }
+.badge-links { display: flex; flex-wrap: wrap; gap: .2rem .9rem; margin-top: .25rem !important; }
+.badge-hero { display: flex; gap: 1.25rem; align-items: center; margin: 1.5rem 0 2rem; padding: 1rem; border: 1px solid var(--green); border-radius: 10px; background: rgba(57,255,20,.04); }
+.badge-hero img { width: 104px; }
+.badge-hero figcaption { font-family: var(--mono); color: var(--text); }
+.stat { font-family: var(--mono); color: var(--green); }
