@@ -153,3 +153,27 @@ th { font-family: var(--mono); color: var(--green); font-weight: 400; }
 .badge-hero img { width: 104px; }
 .badge-hero figcaption { font-family: var(--mono); color: var(--text); }
 .stat { font-family: var(--mono); color: var(--green); }
+
+/* Section « whoami » de la page d'accueil */
+.small { font-size: .85rem; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.whoami { max-width: 100%; }
+.whoami > p { max-width: 70ch; }
+.whoami-titre { color: var(--pink); text-shadow: 0 0 8px rgba(255,43,214,.45); font-size: .95rem; }
+.stats { list-style: none; padding: 0; margin: 1.5rem 0 .4rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 140px), 1fr)); gap: .75rem; }
+.stats li { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: .75rem; display: flex; flex-direction: column; }
+.stats-val { font-family: var(--mono); font-size: 1.5rem; color: var(--green); text-shadow: 0 0 8px rgba(57,255,20,.45); line-height: 1.2; }
+.stats-label { font-size: .8rem; color: var(--muted); }
+.whoami .card-bar { color: var(--cyan); }
+.skills { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 1rem; }
+.skills-groupe { color: var(--text); margin: 0; font-size: .9rem; }
+.roadmap { list-style: none; padding: 0; border-left: 2px solid var(--line); margin-left: .4rem; }
+.roadmap li { display: flex; flex-wrap: wrap; gap: .25rem .75rem; padding: .35rem 0 .35rem 1rem; }
+.roadmap-etat { color: var(--green); }
+.roadmap-quand { color: var(--muted); min-width: 4.5rem; }
+.roadmap-en-cours .roadmap-etat { color: var(--cyan); }
+.roadmap-objectif .roadmap-etat, .roadmap-objectif .roadmap-quand { color: var(--pink); }
+.whoami .cards { grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); }
+.whoami .card-body p:not(.chantier) { font-size: .95rem; }
+.chantier { color: var(--pink); }
+.roadmap li > span:last-child { flex: 1 1 22ch; }
