@@ -38,7 +38,7 @@ const writeups = defineCollection({
       .object({
         name: z.string(),
         image: z.string().startsWith('/images/'),
-        url: z.string().url().startsWith('https://'),
+        url: z.string().url().startsWith('https://').optional(), // lien public de vérification
       })
       .optional(),
     tags: z.array(z.string()).default([]),

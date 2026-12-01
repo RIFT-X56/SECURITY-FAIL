@@ -5,12 +5,12 @@ import { HTB_BADGES, badgeImage } from '../data/htb-academy';
 
 interface Props { limit?: number }
 const { limit } = Astro.props;
-// Les badges qui ont un writeup d'abord, puis l'ordre de la page de badges HTB
-const items = [...HTB_BADGES].sort((a, b) => Number(!!b.writeup) - Number(!!a.writeup)).slice(0, limit);
+// Le badge vérifiable (le plus récent) d'abord, puis l'ordre de la page de badges HTB
+const items = [...HTB_BADGES].sort((a, b) => Number(!!b.verify) - Number(!!a.verify)).slice(0, limit);
 ---
 <ul class="badges">
   {items.map((b) => (
-    <li class:list={['badge', { featured: b.writeup }]}>
+    <li class:list={['badge', { featured: b.verify }]}>
       <img src={badgeImage(b.slug)} alt="" width="104" height="104" loading="lazy" decoding="async" />
       <div>
         <h3>{b.badge}</h3>
