@@ -4,9 +4,9 @@
 // Pour mettre à jour : modifie seulement ce fichier, la page suit.
 
 export const PROFIL = {
-  titre: 'Pentester junior en reconversion · sécurité offensive · bug bounty',
+  titre: 'Objectif de carrière: Pentester junior · sécurité offensive · bug bounty',
   bio: [
-    "Pendant plus de 10 ans, j'ai dirigé des chantiers, puis ma propre entreprise de construction. Aujourd'hui, je me reconvertis en cybersécurité offensive.",
+    "Pendant plus de 10 ans, j'ai dirigé des chantiers, puis ma propre entreprise de construction. Issue d'un milieu famillial d'entrepreneur mon chemin était d'une évidence froide. Aujourd'hui, je suis mes envies ce qque MOI je souhaite! Je me reconvertis en cybersécurité offensive.",
     "Étudiant en cybersécurité, je m'entraîne chaque semaine sur Hack The Box et dans mon home lab, et je construis mes propres outils de reconnaissance pour le bug bounty.",
   ],
   // Mis à jour le : 2026-12-01 (pense à changer la date quand tu modifies les chiffres)
