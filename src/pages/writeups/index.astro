@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Badges from '../../components/Badges.astro';
 import { getCollection } from 'astro:content';
-import { HTB_BADGES } from '../../data/htb-academy';
+import { HTB_BADGES, HTB_STREAKS, badgeImage } from '../../data/htb-academy';
 // Ordre : date décroissante, puis le badge vérifiable d'abord, puis l'ordre du parcours HTB
 const rank = (id: string) => {
   const i = HTB_BADGES.findIndex((b) => b.writeup === id);
@@ -19,8 +19,21 @@ const fmt = new Intl.DateTimeFormat('fr-CA', { dateStyle: 'long' });
   <p class="lead">Ce que j'ai terminé et comment je l'ai abordé. Méthode et leçons, jamais de flag ni de réponse.</p>
 
   <h2 id="htb-academy">&gt; Parcours HTB Academy</h2>
-  <p><span class="stat">{HTB_BADGES.length}</span> modules terminés sur Hack The Box Academy. Chaque badge mène à son writeup ; celui en vert est le plus récent.</p>
+  <p><span class="stat">{HTB_BADGES.length}</span> modules terminés sur Hack The Box Academy. Chaque badge mène à son writeup ; celui en vert est vérifiable en ligne.</p>
   <Badges />
+
+  <h3>Badges de régularité</h3>
+  <ul class="badges">
+    {HTB_STREAKS.map((b) => (
+      <li class="badge">
+        <img src={badgeImage(b.slug)} alt="" width="104" height="104" loading="lazy" decoding="async" />
+        <div>
+          <h4>{b.badge}</h4>
+          <p class="muted">{b.description}</p>
+        </div>
+      </li>
+    ))}
+  </ul>
 
   <h2>&gt; Tous les writeups</h2>
   <ul class="cards">

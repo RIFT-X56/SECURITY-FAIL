@@ -5,7 +5,7 @@ import { HTB_BADGES, badgeImage } from '../data/htb-academy';
 
 interface Props { limit?: number }
 const { limit } = Astro.props;
-// Le badge vérifiable (le plus récent) d'abord, puis l'ordre de la page de badges HTB
+// Le badge vérifiable d'abord, puis l'ordre de la page de badges HTB
 const items = [...HTB_BADGES].sort((a, b) => Number(!!b.verify) - Number(!!a.verify)).slice(0, limit);
 ---
 <ul class="badges">
